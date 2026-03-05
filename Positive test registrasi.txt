@@ -1,0 +1,27 @@
+import { test, expect } from '@playwright/test';
+
+test('registrasi akun baru di fuomo.id', async ({ page }) => {
+  const randomEmail = `user${Date.now()}@gmail.com`;
+
+  // Buka halaman landing
+  await page.goto('https://fuomo.id/landing');
+
+  // Klik tombol "Masuk"
+  await page.getByRole('button', { name: 'Masuk' }).click();
+
+  // Klik link "Yuk Daftar"
+  await page.getByRole('link', { name: 'Yuk Daftar' }).click();
+
+  // Isi form pendaftaran
+  await page.getByRole('textbox', { name: 'Masukan nama pengguna' }).fill('Syaharani');
+  await page.getByRole('textbox', { name: 'Masukan email' }).fill(randomEmail);
+  await page.locator('#female').check();
+  await page.getByRole('textbox', { name: 'Masukan Kata Sandi' }).fill('Rara123&');
+  await page.getByRole('textbox', { name: 'Konfirmasi Kata Sandi' }).fill('Rara123&');
+  await page.locator('#agree').check();
+  await page.getByRole('button', { name: 'Yuk Daftar' }).click();
+
+  // Verifikasi berhasil registrasi
+  await expect(page).toHaveURL(/.*landing/);
+  await expect(page.getByText('Selamat datang')).toBeVisible();
+});

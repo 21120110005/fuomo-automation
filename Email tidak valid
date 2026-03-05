@@ -1,0 +1,15 @@
+test('Negative - Invalid email format', async ({ page }) => {
+
+  await page.goto('https://fuomo.id');
+  await page.getByRole('link', { name: /register/i }).click();
+
+  await page.getByPlaceholder(/name/i).fill('Test User');
+  await page.getByPlaceholder(/email/i).fill('emailtidaksah');
+  await page.getByPlaceholder(/password/i).first().fill('Password123!');
+  await page.getByPlaceholder(/confirm/i).fill('Password123!');
+
+  await page.getByRole('button', { name: /register/i }).click();
+
+  await expect(page.getByText(/invalid/i)).toBeVisible();
+
+});
